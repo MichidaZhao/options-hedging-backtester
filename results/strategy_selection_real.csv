@@ -1,0 +1,3 @@
+criterion,selected,baseline_metric,opt_metric,improvement_pct
+mean_variance_sharpe,static,-8.2541,-4.0968,50.37
+cvar_tail_risk,delta,6.5879,6.5879,0.00

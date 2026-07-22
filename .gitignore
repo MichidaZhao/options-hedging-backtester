@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Local data snapshots (regenerate via fetch_yfinance.py)
+data/
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/

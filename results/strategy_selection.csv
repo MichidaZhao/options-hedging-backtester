@@ -1,0 +1,8 @@
+scenario,mv_selected,sharpe_improve_pct,mv_opt_cvar,cvar_selected,tail_reduce_pct,delta_cvar,cvar_opt_cvar
+S1,delta_gamma,86.2,6.77,delta,0.0,0.78,0.78
+S2,delta_gamma,74.6,6.32,delta,0.0,0.62,0.62
+S3,static,25.8,5.11,delta,0.0,0.50,0.50
+S4,delta_gamma,80.4,23.50,static,25.3,2.77,2.07
+S5,delta_gamma,72.9,22.08,delta,0.0,3.12,3.12
+S6,delta_gamma,9.5,29.25,delta,0.0,3.76,3.76
+S7,delta_gamma,71.4,5.60,delta,0.0,0.57,0.57
