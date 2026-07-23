@@ -10,8 +10,8 @@ import numpy as np
 
 from hedging.pricing import bsm_price, bsm_greeks
 from hedging.strategies import solve_hedge
-from hedging.metrics import cvar, var, sharpe
-from hedging.costs import trade_cost
+from hedging.risk_metrics import cvar, var, sharpe
+from hedging.transaction_costs import trade_cost
 
 MULT = 1.0  # work per-unit (1 option unit <-> 1 underlying unit); the 100x
           # contract factor cancels in CTC/CVaR ratios, so this is equivalent

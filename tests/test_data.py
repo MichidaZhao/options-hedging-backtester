@@ -1,5 +1,5 @@
 import numpy as np
-from hedging.data.synthetic import generate_path, SCENARIOS
+from hedging.data.market_sim import generate_path, SCENARIOS
 
 
 def test_path_shape_and_positive():

@@ -6,8 +6,11 @@ __pycache__/
 .venv/
 venv/
 
-# Local data snapshots (regenerate via fetch_yfinance.py)
-data/
+# Local data snapshots (regenerate via `python scripts/fetch_snapshot.py`)
+/data/
+
+# Machine outputs only in results/; keep internal working notes out of the repo
+results/*.md
 
 # Editor / OS
 .DS_Store

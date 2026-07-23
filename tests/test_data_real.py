@@ -9,7 +9,7 @@ import math
 import numpy as np
 import pytest
 
-from hedging.data.real_market import RealMarket
+from hedging.data.market_data import RealMarket
 
 
 def _make_snapshot():

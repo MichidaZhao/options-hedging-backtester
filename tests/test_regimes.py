@@ -1,4 +1,4 @@
-from hedging.regimes import classify_volatility_regime, classify_liquidity_regime, SCENARIOS
+from hedging.market_regimes import classify_volatility_regime, classify_liquidity_regime, SCENARIOS
 
 
 def test_vol_regime():
@@ -19,7 +19,7 @@ def test_scenarios_defined():
 
 
 def test_persistent_filter_keeps_streaks():
-    from hedging.regimes import persistent_regime
+    from hedging.market_regimes import persistent_regime
     # a 3-day blip inside Low should be dropped (needs >=5 consecutive)
     vix = [15] * 4 + [50] * 3 + [15] * 4
     out = persistent_regime(vix, window=5)

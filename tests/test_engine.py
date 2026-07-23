@@ -1,6 +1,6 @@
 import math
-from hedging.engine import run_backtest
-from hedging.data.synthetic import SyntheticMarket
+from hedging.simulation import run_backtest
+from hedging.data.market_sim import SyntheticMarket
 
 
 def test_backtest_runs_all_strategies():

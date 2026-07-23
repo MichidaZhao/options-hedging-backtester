@@ -1,5 +1,5 @@
 import numpy as np
-from hedging.metrics import var, cvar, sharpe
+from hedging.risk_metrics import var, cvar, sharpe
 
 
 def test_var_known():

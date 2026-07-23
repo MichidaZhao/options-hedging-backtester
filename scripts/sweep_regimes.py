@@ -4,9 +4,9 @@ import csv
 
 import yaml
 
-from hedging.engine import run_backtest
-from hedging.data.synthetic import SyntheticMarket
-from hedging.regimes import SCENARIOS as SCENARIOS_DICT
+from hedging.simulation import run_backtest
+from hedging.data.market_sim import SyntheticMarket
+from hedging.market_regimes import SCENARIOS as SCENARIOS_DICT
 
 cfg = yaml.safe_load(open("config.yaml"))
 opt = cfg["study"]["option"]

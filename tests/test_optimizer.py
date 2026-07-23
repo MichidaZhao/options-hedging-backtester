@@ -1,6 +1,6 @@
 import numpy as np
 
-from hedging.optimizer import (
+from hedging.optimization import (
     mean_variance_weights,
     select_strategy,
     risk_adjusted_improvement,

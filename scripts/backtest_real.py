@@ -18,13 +18,13 @@ import os
 
 import numpy as np
 
-from hedging.engine import run_backtest
-from hedging.data.real_market import RealMarket
-from hedging.optimizer import risk_adjusted_improvement
+from hedging.simulation import run_backtest
+from hedging.data.market_data import RealMarket
+from hedging.optimization import risk_adjusted_improvement
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SNAP = os.path.join(HERE, "data", "yfinance_snapshot.json")
-RESULTS = os.path.join(HERE, "results")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SNAP = os.path.join(REPO_ROOT, "data", "yfinance_snapshot.json")
+RESULTS = os.path.join(REPO_ROOT, "results")
 N_PATHS = 120
 R = 0.05
 Q = 0.0
@@ -34,7 +34,7 @@ STRATEGIES = ["static", "delta", "delta_gamma", "delta_vega"]
 def main():
     if not os.path.exists(SNAP):
         print(f"[!] snapshot missing: {SNAP}")
-        print("    run:  python3 fetch_yfinance.py SPY 1y")
+        print("    run:  python scripts/fetch_snapshot.py SPY 1y")
         return
     mkt = RealMarket.load(SNAP)
     spot = mkt.spot

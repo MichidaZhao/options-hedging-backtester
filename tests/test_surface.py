@@ -2,7 +2,7 @@ import math
 
 import numpy as np
 
-from hedging.surface import VolSurface, implied_vol, make_skew_chain
+from hedging.volatility_surface import VolSurface, implied_vol, make_skew_chain
 from hedging.pricing import bsm_price
 
 

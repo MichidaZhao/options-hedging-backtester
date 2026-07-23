@@ -13,7 +13,7 @@ All inputs are simulated/observed distributions; nothing is asserted.
 import numpy as np
 from scipy.optimize import minimize
 
-from hedging.metrics import sharpe, cvar
+from hedging.risk_metrics import sharpe, cvar
 
 
 def _annualize(series, periods=252):

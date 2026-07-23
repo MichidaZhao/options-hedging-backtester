@@ -1,35 +1,33 @@
-#!/usr/bin/env python3
-"""Fetch a REAL market snapshot from Yahoo Finance and save it offline.
+"""Live market-data ingestion from Yahoo Finance.
 
-WHY
-  The analysis sandbox can reach Yahoo Finance (price history + option chains),
-  so we can upgrade the backtest from synthetic data to REAL market data.
-  This script downloads once and writes `data/yfinance_snapshot.json` so the
-  engine can run fully offline (no flaky network dependency at analysis time).
+Downloads a one-off snapshot (underlying history + multi-expiry option chains)
+and writes ``data/yfinance_snapshot.json`` so the backtest engine can run fully
+offline afterwards. The snapshot is source-agnostic: ``RealMarket`` only consumes
+the JSON, so swapping in another provider (Deribit, WRDS, an MCP feed) never
+touches the engine.
 
 USAGE
-  python3 fetch_yfinance.py                 # SPY, 1y history, nearest expiry
-  python3 fetch_yfinance.py SPY 2y 3        # symbol, period, expiry index (0=nearest)
-  python3 fetch_yfinance.py GLD 1y 1
+    from hedging.data.ingest import fetch
+    snap = fetch("SPY", "1y")                 # writes data/yfinance_snapshot.json
+    python scripts/fetch_snapshot.py SPY 1y   # same, from the command line
 
 NOTE ON OPTION TYPE
-  US single-stock / ETF options (SPY, GLD, ...) are AMERICAN. The thesis studies
-  EUROPEAN options. For short-dated, near-ATM contracts the early-exercise premium
-  is negligible, so BSM (European) hedging is a fine approximation -- but flag this
-  in any write-up. For genuinely European underlyings, use Deribit (crypto) or a
-  true-European source; Deribit's host is currently blocked by the sandbox proxy.
+    US single-stock / ETF options (SPY, GLD, ...) are AMERICAN. The thesis
+    studies EUROPEAN options. For short-dated, near-ATM contracts the
+    early-exercise premium is negligible, so BSM (European) hedging is a fine
+    approximation -- but flag this in any write-up. For genuinely European
+    underlyings, use Deribit (crypto) or a true-European source.
 """
 import json
 import os
-import sys
 import time
 import datetime
 
 import yfinance as yf
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")
-OUT = os.path.join(DATA, "yfinance_snapshot.json")
+# Written relative to the current working directory (run from the repo root).
+SNAPSHOT_DIR = "data"
+SNAPSHOT_OUT = os.path.join(SNAPSHOT_DIR, "yfinance_snapshot.json")
 
 
 def _row(rec, cols):
@@ -56,7 +54,7 @@ def _pick_expiries(expirations, targets=(30, 60, 90)):
     return chosen
 
 
-def fetch(symbol="SPY", period="1y", expiry_indices=None):
+def fetch(symbol="SPY", period="1y", expiry_indices=None, out_path=SNAPSHOT_OUT):
     """Fetch 1y underlying history + option chains for several expiries.
 
     expiry_indices: explicit list (e.g. [10, 15, 20]); if None, auto-pick
@@ -111,20 +109,12 @@ def fetch(symbol="SPY", period="1y", expiry_indices=None):
         "calls": exp_list[0]["calls"],
         "puts": exp_list[0]["puts"],
     }
-    os.makedirs(DATA, exist_ok=True)
-    with open(OUT, "w") as f:
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w") as f:
         json.dump(snap, f, indent=2)
-    print(f"Saved {OUT}")
+    print(f"Saved {out_path}")
     print(f"  symbol={symbol} spot={spot:.2f}  underlying rows={len(underlying)}")
     for e in exp_list:
         print(f"  expiry={e['expiry']} (T~{e['expiry_days']}d)  "
               f"calls={len(e['calls'])} puts={len(e['puts'])}")
     return snap
-
-
-if __name__ == "__main__":
-    sym = sys.argv[1] if len(sys.argv) > 1 else "SPY"
-    per = sys.argv[2] if len(sys.argv) > 2 else "1y"
-    # optional explicit expiry indices
-    ei = [int(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else None
-    fetch(sym, per, ei)

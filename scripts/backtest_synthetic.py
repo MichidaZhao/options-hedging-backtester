@@ -12,11 +12,11 @@ import math
 import numpy as np
 import yaml
 
-from hedging.engine import run_backtest
-from hedging.data.synthetic import SyntheticMarket
-from hedging.regimes import SCENARIOS as SCENARIOS_DICT
-from hedging.surface import VolSurface, make_skew_chain
-from hedging.optimizer import risk_adjusted_improvement
+from hedging.simulation import run_backtest
+from hedging.data.market_sim import SyntheticMarket
+from hedging.market_regimes import SCENARIOS as SCENARIOS_DICT
+from hedging.volatility_surface import VolSurface, make_skew_chain
+from hedging.optimization import risk_adjusted_improvement
 from hedging.data.pipeline import (
     generate_synthetic_ticks, clean_align_interpolate, daily_greek_panel,
 )

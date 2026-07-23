@@ -2,7 +2,7 @@
 numpy>=1.24
 scipy>=1.10
 pyyaml>=6.0
-yfinance>=0.2.40   # optional: only needed to fetch live market data (run_full_real.py)
+yfinance>=0.2.40   # optional: only needed to fetch live market data (scripts/fetch_snapshot.py)
 
 # Development / testing
 pytest>=7.0
